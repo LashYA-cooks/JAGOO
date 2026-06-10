@@ -4,12 +4,14 @@ import 'package:provider/provider.dart';
 import 'firebase_options.dart';
 import 'providers/auth_provider.dart';
 import 'providers/alarm_provider.dart';
+import 'package:jago/services/alarm_service.dart';
 import 'screens/auth/login_screen.dart';
 import 'dashboard/dashboard_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await AlarmService.initialize();  // ← ADD THIS LINE
   runApp(const JagooApp());
 }
 
