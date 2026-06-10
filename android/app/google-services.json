@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "771232722767",
+    "project_id": "jagoo-4f0f8",
+    "storage_bucket": "jagoo-4f0f8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:771232722767:android:e4d0ed595c2ceb210e9f3a",
+        "android_client_info": {
+          "package_name": "com.example.jago"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD5LZ9-pszoSvxqDqZ8Z4HIKT8E1RBiwz4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
