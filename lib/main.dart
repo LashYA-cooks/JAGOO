@@ -8,10 +8,16 @@ import 'package:jago/services/alarm_service.dart';
 import 'screens/auth/login_screen.dart';
 import 'dashboard/dashboard_screen.dart';
 
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  await AlarmService.initialize();  // ← ADD THIS LINE
+  try {
+    await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+    await AlarmService.initialize();
+  } catch (e) {
+    debugPrint('Initialization error: $e');
+  }
   runApp(const JagooApp());
 }
 
@@ -27,6 +33,7 @@ class JagooApp extends StatelessWidget {
       ],
       child: MaterialApp(
         title: 'JAGOO',
+        navigatorKey: navigatorKey,
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           useMaterial3: true,
@@ -34,7 +41,6 @@ class JagooApp extends StatelessWidget {
             seedColor: const Color(0xFF6C63FF),
             brightness: Brightness.dark,
           ),
-          fontFamily: 'Inter',
           scaffoldBackgroundColor: const Color(0xFF0D0D1A),
         ),
         home: const RootRouter(),
@@ -51,7 +57,10 @@ class RootRouter extends StatelessWidget {
     final auth = context.watch<JagooAuthProvider>();
     if (auth.isLoading) {
       return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
+        backgroundColor: Color(0xFF0D0D1A),
+        body: Center(
+          child: CircularProgressIndicator(color: Color(0xFF6C63FF)),
+        ),
       );
     }
     return auth.user == null ? const LoginScreen() : const DashboardScreen();

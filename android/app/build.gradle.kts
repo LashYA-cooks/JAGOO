@@ -9,7 +9,7 @@ plugins {
 android {
     namespace = "com.example.jago"
     // Explicitly set compileSdk to 34 (instead of flutter.compileSdkVersion)
-    compileSdk = 34
+    compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -26,7 +26,7 @@ android {
         applicationId = "com.example.jago"
         minSdk = flutter.minSdkVersion
         // Explicitly set targetSdk to 34 (instead of flutter.targetSdkVersion)
-        targetSdk = 34
+        targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }

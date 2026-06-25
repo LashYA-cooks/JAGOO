@@ -4,6 +4,7 @@ import '../screens/world_clock/world_clock_screen.dart';
 import '../screens/stopwatch/stopwatch_screen.dart';
 import '../screens/sleep_tracker/sleep_tracker_screen.dart';
 import '../screens/account/account_screen.dart';
+import '../screens/bedtime_story/bedtime_story_screen.dart';
 import '../widgets/bottom_nav_bar.dart';
 
 class DashboardScreen extends StatefulWidget {
@@ -15,12 +16,13 @@ class DashboardScreen extends StatefulWidget {
 class _DashboardScreenState extends State<DashboardScreen> {
   int _currentIndex = 0;
 
-  final List<Widget> _screens = const [
-    AlarmScreen(),
-    WorldClockScreen(),
-    StopwatchScreen(),
-    SleepTrackerScreen(),
-    AccountScreen(),
+  final List<Widget> _screens = [
+    const AlarmScreen(),
+    const WorldClockScreen(),
+    const StopwatchScreen(),
+    const SleepTrackerScreen(),
+    const BedtimeStoryScreen(),
+    const AccountScreen(),
   ];
 
   @override

@@ -21,8 +21,11 @@ class _WorldClockScreenState extends State<WorldClockScreen> {
   @override
   void initState() {
     super.initState();
-    _timer = Timer.periodic(const Duration(seconds: 1),
-            (_) => setState(() => _now = DateTime.now().toUtc()));
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (mounted) {
+        setState(() => _now = DateTime.now().toUtc());
+      }
+    });
   }
 
   @override

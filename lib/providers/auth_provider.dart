@@ -15,13 +15,27 @@ class JagooAuthProvider extends ChangeNotifier {
 
   JagooAuthProvider() {
     _authService.authStateChanges.listen((User? firebaseUser) async {
-      if (firebaseUser != null) {
-        _userModel = await _authService.getCurrentUser();
-      } else {
-        _userModel = null;
+      try {
+        if (firebaseUser != null) {
+          _userModel = await _authService.getCurrentUser()
+              .timeout(const Duration(seconds: 5), onTimeout: () => null);
+        } else {
+          _userModel = null;
+        }
+      } catch (e) {
+        debugPrint('Auth listener error: $e');
+      } finally {
+        _isLoading = false;
+        notifyListeners();
       }
-      _isLoading = false;
-      notifyListeners();
+    });
+
+    // Safety timeout to ensure loading screen doesn't stay forever
+    Future.delayed(const Duration(seconds: 8), () {
+      if (_isLoading) {
+        _isLoading = false;
+        notifyListeners();
+      }
     });
   }
 

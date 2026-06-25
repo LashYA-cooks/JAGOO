@@ -14,12 +14,16 @@ const _quoteOptions = [
 ];
 const _days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-class AlarmScreen extends StatelessWidget {
+class AlarmScreen extends StatefulWidget {
   const AlarmScreen({super.key});
 
   @override
+  State<AlarmScreen> createState() => _AlarmScreenState();
+}
+
+class _AlarmScreenState extends State<AlarmScreen> {
+  @override
   Widget build(BuildContext context) {
-    final alarms = context.watch<AlarmProvider>().alarms;
     return Scaffold(
       backgroundColor: const Color(0xFF0D0D1A),
       appBar: AppBar(
@@ -31,15 +35,24 @@ class AlarmScreen extends StatelessWidget {
         child: const Icon(Icons.add),
         onPressed: () => _showAddAlarmSheet(context),
       ),
-      body: alarms.isEmpty
-          ? const Center(
-          child: Text('No alarms yet.\nTap + to add one.',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.white38, fontSize: 16)))
-          : ListView.builder(
-        padding: const EdgeInsets.all(16),
-        itemCount: alarms.length,
-        itemBuilder: (_, i) => AlarmTile(alarm: alarms[i]),
+      body: Consumer<AlarmProvider>(
+        builder: (context, alarmProvider, child) {
+          final alarms = alarmProvider.alarms;
+          if (alarms.isEmpty) {
+            return const Center(
+                child: Text('No alarms yet.\nTap + to add one.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.white38, fontSize: 16)));
+          }
+          return ListView.builder(
+            padding: const EdgeInsets.all(16),
+            itemCount: alarms.length,
+            itemBuilder: (_, i) => AlarmTile(
+              alarm: alarms[i],
+              key: ValueKey(alarms[i].id),
+            ),
+          );
+        },
       ),
     );
   }
@@ -54,21 +67,24 @@ class AlarmScreen extends StatelessWidget {
       context: context,
       isScrollControlled: true,
       backgroundColor: const Color(0xFF1A1A2E),
+      useSafeArea: true,
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setLocal) => Padding(
+        builder: (ctx, setLocal) => Container(
           padding: EdgeInsets.fromLTRB(
               24, 24, 24, MediaQuery.of(ctx).viewInsets.bottom + 24),
           child: SingleChildScrollView(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
               const Text('New Alarm',
                   style: TextStyle(
                       color: Colors.white,
                       fontSize: 20,
                       fontWeight: FontWeight.bold)),
               const SizedBox(height: 20),
-              // Time picker
               Center(
                 child: GestureDetector(
                   onTap: () async {
@@ -91,14 +107,13 @@ class AlarmScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 20),
-              // Day selector
               const Text('Repeat', style: TextStyle(color: Colors.white70)),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
                 children: _days.map((d) {
                   final sel = selectedDays.contains(d);
-                  return ChoiceChip(
+                  return FilterChip(
                     label: Text(d),
                     selected: sel,
                     onSelected: (v) => setLocal(() =>
@@ -107,11 +122,11 @@ class AlarmScreen extends StatelessWidget {
                     labelStyle: TextStyle(
                         color: sel ? Colors.white : Colors.white54),
                     backgroundColor: Colors.white12,
+                    checkmarkColor: Colors.white,
                   );
                 }).toList(),
               ),
               const SizedBox(height: 20),
-              // Music picker
               const Text('Wake-up Music', style: TextStyle(color: Colors.white70)),
               DropdownButton<String>(
                 value: selectedMusic,
@@ -124,7 +139,6 @@ class AlarmScreen extends StatelessWidget {
                 onChanged: (v) => setLocal(() => selectedMusic = v!),
               ),
               const SizedBox(height: 12),
-              // Quote picker
               const Text('Morning Quote', style: TextStyle(color: Colors.white70)),
               DropdownButton<String>(
                 value: selectedQuote,
@@ -146,16 +160,20 @@ class AlarmScreen extends StatelessWidget {
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14)),
                   ),
-                  onPressed: () {
+                  onPressed: () async {
                     final alarm = AlarmModel(
                       id: DateTime.now().millisecondsSinceEpoch.toString(),
-                      time: selectedTime.format(ctx),
-                      days: selectedDays,
+                      hour: selectedTime.hour,
+                      minute: selectedTime.minute,
+                      days: List<String>.from(selectedDays),
                       music: selectedMusic,
                       quote: selectedQuote,
                     );
-                    context.read<AlarmProvider>().addAlarm(alarm);
-                    Navigator.pop(ctx);
+                    // Use ctx.read or context.read carefully with async
+                    await Provider.of<AlarmProvider>(context, listen: false).addAlarm(alarm);
+                    if (ctx.mounted) {
+                      Navigator.pop(ctx);
+                    }
                   },
                   child: const Text('SET ALARM',
                       style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 2)),

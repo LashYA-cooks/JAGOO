@@ -16,7 +16,7 @@ class AccountScreen extends StatelessWidget {
           title: const Text('Account', style: TextStyle(color: Colors.white))),
       body: user == null
           ? const Center(child: CircularProgressIndicator())
-          : Padding(
+          : SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(children: [
           const SizedBox(height: 20),
@@ -40,7 +40,6 @@ class AccountScreen extends StatelessWidget {
           _InfoTile(Icons.badge_outlined, 'User ID', user.uid),
           _InfoTile(Icons.email_outlined, 'Gmail', user.email),
           _InfoTile(Icons.person_outline, 'Name', user.displayName),
-          const Spacer(),
           SizedBox(
             width: double.infinity,
             height: 50,
@@ -80,12 +79,14 @@ class _InfoTile extends StatelessWidget {
     child: Row(children: [
       Icon(icon, color: const Color(0xFF6C63FF)),
       const SizedBox(width: 16),
-      Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(label,
-            style: const TextStyle(color: Colors.white38, fontSize: 12)),
-        Text(value,
-            style: const TextStyle(color: Colors.white, fontSize: 15)),
-      ]),
+      Expanded(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(label,
+              style: const TextStyle(color: Colors.white38, fontSize: 12)),
+          Text(value,
+              style: const TextStyle(color: Colors.white, fontSize: 15)),
+        ]),
+      ),
     ]),
   );
 }

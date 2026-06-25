@@ -15,12 +15,18 @@ class _StopwatchScreenState extends State<StopwatchScreen> {
   @override
   void initState() {
     super.initState();
-    _timer = Timer.periodic(const Duration(milliseconds: 10),
-            (_) { if (_sw.isRunning) setState(() {}); });
+    _timer = Timer.periodic(const Duration(milliseconds: 30), (_) {
+      if (_sw.isRunning) {
+        if (mounted) setState(() {});
+      }
+    });
   }
 
   @override
-  void dispose() { _timer.cancel(); super.dispose(); }
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
+  }
 
   String _format(Duration d) {
     final h = d.inHours.toString().padLeft(2, '0');
@@ -32,7 +38,6 @@ class _StopwatchScreenState extends State<StopwatchScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final elapsed = _sw.elapsed;
     return Scaffold(
       backgroundColor: const Color(0xFF0D0D1A),
       appBar: AppBar(
@@ -41,12 +46,14 @@ class _StopwatchScreenState extends State<StopwatchScreen> {
       body: Column(
         children: [
           const SizedBox(height: 40),
-          Text(_format(elapsed),
-              style: const TextStyle(
-                  fontSize: 52,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                  fontFeatures: [FontFeature.tabularFigures()])),
+          RepaintBoundary(
+            child: Text(_format(_sw.elapsed),
+                style: const TextStyle(
+                    fontSize: 52,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                    fontFeatures: [FontFeature.tabularFigures()])),
+          ),
           const SizedBox(height: 40),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -62,14 +69,17 @@ class _StopwatchScreenState extends State<StopwatchScreen> {
                 label: 'LAP',
                 color: Colors.white12,
                 onTap: _sw.isRunning
-                    ? () => setState(() => _laps.insert(0, _format(elapsed)))
+                    ? () => setState(() => _laps.insert(0, _format(_sw.elapsed)))
                     : null,
               ),
               const SizedBox(width: 20),
               _CircleBtn(
                 label: 'RESET',
                 color: Colors.white12,
-                onTap: () => setState(() { _sw.reset(); _laps.clear(); }),
+                onTap: () => setState(() {
+                  _sw.reset();
+                  _laps.clear();
+                }),
               ),
             ],
           ),

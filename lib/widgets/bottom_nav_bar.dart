@@ -14,6 +14,7 @@ class JagooBottomNav extends StatelessWidget {
       BottomNavigationBarItem(icon: Icon(Icons.language), label: 'World'),
       BottomNavigationBarItem(icon: Icon(Icons.timer), label: 'Stopwatch'),
       BottomNavigationBarItem(icon: Icon(Icons.bedtime), label: 'Sleep'),
+      BottomNavigationBarItem(icon: Icon(Icons.auto_stories), label: 'Story'),
       BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Account'),
     ];
 
@@ -25,6 +26,9 @@ class JagooBottomNav extends StatelessWidget {
       unselectedItemColor: Colors.white38,
       type: BottomNavigationBarType.fixed,
       items: items,
+      selectedFontSize: 10,
+      unselectedFontSize: 10,
+      iconSize: 22,
     );
   }
 }

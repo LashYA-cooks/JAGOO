@@ -43,35 +43,37 @@ class _SleepTrackerScreenState extends State<SleepTrackerScreen> {
       appBar: AppBar(
           backgroundColor: Colors.transparent,
           title: const Text('Track My Sleep', style: TextStyle(color: Colors.white))),
-      body: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(children: [
-          Row(children: [
-            Expanded(child: _TimePickerCard('Bedtime', _fmt(_bedTime), Icons.bedtime,
-                    () => _pickTime(true))),
-            const SizedBox(width: 16),
-            Expanded(child: _TimePickerCard('Wake up', _fmt(_wakeTime), Icons.wb_sunny,
-                    () => _pickTime(false))),
-          ]),
-          const SizedBox(height: 24),
-          SizedBox(
-            width: double.infinity,
-            height: 50,
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF6C63FF),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14))),
-              onPressed: _calculate,
-              child: const Text('CALCULATE SLEEP',
-                  style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1.5)),
-            ),
-          ),
-          if (_lastEntry != null) ...[
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(children: [
+            Row(children: [
+              Expanded(child: _TimePickerCard('Bedtime', _fmt(_bedTime), Icons.bedtime,
+                      () => _pickTime(true))),
+              const SizedBox(width: 16),
+              Expanded(child: _TimePickerCard('Wake up', _fmt(_wakeTime), Icons.wb_sunny,
+                      () => _pickTime(false))),
+            ]),
             const SizedBox(height: 24),
-            SleepCard(entry: _lastEntry!),
-          ],
-        ]),
+            SizedBox(
+              width: double.infinity,
+              height: 50,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF6C63FF),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14))),
+                onPressed: _calculate,
+                child: const Text('CALCULATE SLEEP',
+                    style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1.5)),
+              ),
+            ),
+            if (_lastEntry != null) ...[
+              const SizedBox(height: 24),
+              SleepCard(entry: _lastEntry!),
+            ],
+          ]),
+        ),
       ),
     );
   }

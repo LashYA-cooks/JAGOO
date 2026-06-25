@@ -24,7 +24,7 @@ class AlarmTile extends StatelessWidget {
         children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(alarm.time,
+              Text(alarm.timeFormatted,
                   style: TextStyle(
                       fontSize: 32,
                       fontWeight: FontWeight.bold,
